@@ -17,5 +17,14 @@ jobs:
       image: node:22-trixie
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.forgejo/actions/mise
+      - uses: ${{ forgejo.server_url }}/ojizero/actions/mise@v1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ github.job }}-${{ hashFiles('mise.toml', 'Cargo.lock') }}
+          restore-keys: cargo-${{ github.job }}-
       - run: mise run ci

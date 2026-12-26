@@ -218,12 +218,12 @@ mise run release           # ci and dist, then publish dist/ on Forgejo and GitH
 
 ### CI and releases
 
-Forgejo Actions runs the same tasks. The workflows only install mise and call one task:
+Forgejo Actions runs the same tasks. The workflows only install mise, restore the caches and call one task:
 
 - [`ci.yml`](.forgejo/workflows/ci.yml) runs `mise run ci` on each push to `main` and on each pull request.
 - [`release.yml`](.forgejo/workflows/release.yml) runs `mise run release` when you push a `v*` tag. It runs on the `sagittarius-a` runner, because zig fails at random on the Linux 4.4 kernel of the `docker` runner.
 
-The [`mise` action](.forgejo/actions/mise/action.yml) installs a pinned mise and the tools. It caches mise, the tools, the Cargo registry and `target/` for each job.
+The shared [`mise` action](https://forge.ojizero.dev/ojizero/actions) installs a pinned mise and the tools, and caches them for each job. The workflows cache the Cargo registry and `target/`.
 
 To release:
 
